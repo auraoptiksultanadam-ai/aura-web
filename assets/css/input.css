@@ -64,3 +64,36 @@
 ::-webkit-scrollbar {
   display: none;
 }
+
+/* Subtle glow underline for desktop and mobile navigation links. */
+header nav[data-active-classes] > a {
+  position: relative;
+}
+
+header nav[data-active-classes] > a::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.125rem;
+  left: 0.75rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0060a8, #70b1ff, #0060a8);
+  box-shadow: 0 0 8px rgba(0, 96, 168, 0.55), 0 0 14px rgba(112, 177, 255, 0.35);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 220ms ease, transform 220ms ease;
+  pointer-events: none;
+}
+
+header nav[data-active-classes] > a:hover::after,
+header nav[data-active-classes] > a:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav[data-active-classes] > a::after {
+    transition: none;
+  }
+}
